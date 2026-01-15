@@ -1,0 +1,186 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.cart-trigger-btn {
+  background-color: #333;
+  color: #fff;
+  border: 1px solid #333;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.cart-trigger-btn:hover {
+  background-color: #000;
+}
+
+/* СЕТКА */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 20px;
+}
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+/* КАРТОЧКА */
+.card {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 180px; 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  transition: transform 0.2s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+.card-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  flex: 1;
+  margin-right: 15px;
+}
+.label-new {
+  align-self: flex-start;
+  background-color: #eef2ff;
+  color: #6366f1;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; 
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-price { margin-bottom: 16px; font-size: 20px; font-weight: 800; color: #000; }
+.price-val { margin-right: 4px; }
+.price-cur { font-size: 14px; color: #777; font-weight: 400; }
+.card-actions { display: flex; align-items: center; gap: 10px; }
+.btn-buy {
+  background-color: #ffde00;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-buy:hover { background-color: #f5d500; }
+.btn-compare {
+  background: none; border: 1px solid #ddd; border-radius: 8px; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; transition: opacity 0.2s;
+}
+.card:hover .btn-compare { opacity: 1; }
+.card-image { width: 120px; height: 120px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.card-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 800px;
+  max-height: 80vh; 
+  overflow-y: auto; 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+.modal-header h2 { margin: 0; font-size: 24px; color: #333; }
+.close-btn {
+  background: none; border: none; font-size: 28px; cursor: pointer; color: #777;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+.cart-item-img {
+  width: 60px; height: 60px; object-fit: contain; margin-right: 20px;
+}
+.cart-item-info {
+  flex: 1;
+}
+.cart-item-title {
+  font-size: 14px; color: #333; margin-bottom: 5px;
+}
+.cart-item-price {
+  font-weight: 800; font-size: 16px;
+}
+
+.btn-delete {
+  background-color: #b91c1c;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 15px;
+}
+.btn-delete:hover {
+  background-color: #dc2626;
+}
+
+.cart-footer {
+  margin-top: 20px;
+  text-align: right;
+  font-size: 20px;
+}
+.total-label { color: #555; margin-right: 10px; }
+.total-price { font-weight: 800; color: #000; }
